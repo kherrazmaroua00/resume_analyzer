@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <h1>Resume Analyzer</h1>
+      <p>Upload a resume, and get an honest review of where it stands and what to improve.</p>
+    </header>
+
+    <!-- Upload form -->
+    <form id="form" class="card">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="application/pdf" hidden>
+        <span class="drop-title" id="file-label">Choose a PDF</span>
+        <span class="drop-hint" id="file-hint">or drag it here</span>
+      </label>
+
+      <label for="job" class="field-label">Job description <span class="muted">optional</span></label>
+      <textarea id="job" rows="4" placeholder="Paste a job offer to see how well the resume matches it."></textarea>
+
+      <button type="submit" id="btn">Analyze resume</button>
+      <p id="error" class="error" hidden></p>
+    </form>
+
+    <!-- Loading -->
+    <section id="loading" class="card loading" hidden>
+      <div class="spinner"></div>
+      <ol class="steps">
+        <li>Reading the resume</li>
+        <li>Reviewing it with Gemini</li>
+        <li>Preparing the report</li>
+      </ol>
+    </section>
+
+    <!-- Report (filled by script.js) -->
+    <section id="report" hidden></section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
